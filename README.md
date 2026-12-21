@@ -10,7 +10,7 @@ A pass-the-phone party game: read the clue out loud, everyone races to guess the
 
 - **Easy:** everyday stuff (umbrella, sneeze, penguin)
 - **Medium:** modern life (deadline, spoiler, layover)
-- **Hard:** 600+ words everyone knows but rarely says (irony, loophole, nepotism, schadenfreude)
+- **Hard:** 750+ words everyone knows but rarely says (irony, loophole, nepotism, schadenfreude)
 - **Mix:** a bit of everything
 - **Hint:** first tap shows the letter count, second tap shows the first letter
 - **Reveal:** shows the answer plus any "also accept" answers
@@ -47,6 +47,26 @@ python3 scripts/word_frequency.py  # optional: how common each word is (pip inst
 `check-words.js` also runs automatically on every push and pull request.
 
 `word_frequency.py` scores each word on the Zipf scale using real modern English (subtitles, social media, news, web). Words below a level's floor are flagged for a human to decide on. Some well-known words score low because people rarely write them (*icicle*, *jaywalk*), and very new words may be missing entirely (*doomscrolling*).
+
+### Finding new words
+
+Rather than inventing words from memory, pull candidates from real usage data:
+
+```sh
+pip install wordfreq simplemma english-words better-profanity
+python3 scripts/find-candidates.py hard                       # 60 most common unused words for Hard
+python3 scripts/find-candidates.py hard --random --seed 3     # a random batch from across the range
+python3 scripts/find-candidates.py medium --include-new       # also newer words dictionaries lack (flagged)
+```
+
+It lists words in the level's frequency range and skips:
+- words already in the bank, or look-alikes of them
+- plurals and other inflections
+- names
+- profanity
+- words not found in a dictionary
+
+That still leaves about 10,000 candidates per level. The script only shortlists. You still choose the words that make good rounds, write the clues, and run `check-words.js`.
 
 ## Development
 
