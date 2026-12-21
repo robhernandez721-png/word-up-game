@@ -10,7 +10,7 @@ A pass-the-phone party game: read the clue out loud, everyone races to guess the
 
 - **Easy:** everyday stuff (umbrella, sneeze, penguin)
 - **Medium:** modern life (deadline, spoiler, layover)
-- **Hard:** 600+ words everyone knows but rarely says (irony, loophole, nepotism, schadenfreude)
+- **Hard:** 750+ words everyone knows but rarely says (irony, loophole, nepotism, schadenfreude)
 - **Mix:** a bit of everything
 - **Hint:** first tap shows the letter count, second tap shows the first letter
 - **Reveal:** shows the answer plus any "also accept" answers
